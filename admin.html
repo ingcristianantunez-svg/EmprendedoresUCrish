@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f1b4c">
+<title>TechHelp UCRISH — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --navy:#0f1b4c; --blue:#2563eb; --blue-d:#1d4ed8; --blue-lt:#eff6ff; --blue-mid:#dbeafe;
+  --green:#059669; --green-d:#047857; --green-lt:#ecfdf5;
+  --amber:#d97706; --amber-lt:#fffbeb;
+  --red:#dc2626; --red-lt:#fff1f2;
+  --violet:#7c3aed; --violet-lt:#f5f3ff;
+  --gold:#f59e0b; --silver:#94a3b8; --bronze:#b45309;
+  --ink:#0a0e1a; --ink2:#1e2535; --ink3:#374151;
+  --muted:#6b7280; --muted2:#9ca3af;
+  --border:#e5e7eb; --border2:#d1d5db;
+  --surface:#fff; --bg:#f4f6fa; --bg2:#eef1f7;
+  --r-sm:6px; --r:10px; --r-lg:14px; --r-xl:20px;
+  --sh:0 4px 16px rgba(0,0,0,.1); --sh-lg:0 12px 40px rgba(0,0,0,.15);
+  --t:.18s ease; --sab:env(safe-area-inset-bottom,0px);
+}
+html{font-size:16px;-webkit-text-size-adjust:100%;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;min-height:100dvh;padding-bottom:calc(64px + var(--sab));}
+button,input,select,textarea{font-family:inherit;}
+
+/* HEADER */
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:200;box-shadow:0 2px 20px rgba(10,14,26,.4);}
+.hdr{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:0 16px;height:56px;}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.05rem;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px;}
+.logo-mark{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,#4ade80,#22d3ee);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:900;color:var(--navy);}
+.logo span{color:#4ade80;}
+.hdr-title{font-family:'Syne',sans-serif;font-size:.85rem;font-weight:700;color:rgba(255,255,255,.8);flex:1;text-align:center;}
+.btn-hdr{border:none;padding:6px 12px;border-radius:var(--r-sm);font-size:.75rem;font-weight:600;cursor:pointer;transition:var(--t);text-decoration:none;display:inline-flex;align-items:center;gap:4px;}
+.btn-ghost-hdr{background:rgba(255,255,255,.08);color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.18);}
+.btn-ghost-hdr:hover{background:rgba(255,255,255,.16);}
+
+/* TOAST */
+.toast-wrap{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);z-index:500;display:flex;flex-direction:column;gap:8px;pointer-events:none;}
+.toast{background:var(--ink2);color:#fff;padding:10px 18px;border-radius:var(--r);font-size:.82rem;font-weight:600;box-shadow:var(--sh-lg);animation:t-in .25s ease;min-width:220px;text-align:center;}
+@keyframes t-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.toast.tok{background:var(--green-d);}
+.toast.ter{background:var(--red);}
+
+/* MAIN */
+.main{max-width:1280px;margin:0 auto;padding:18px 16px;}
+
+/* LOGIN */
+.login-screen{min-height:calc(100dvh - 56px);display:flex;align-items:center;justify-content:center;padding:24px 16px;}
+.login-box{background:var(--surface);border-radius:var(--r-xl);padding:32px 26px;width:100%;max-width:400px;box-shadow:var(--sh-lg);border:1px solid var(--border);}
+.login-box h2{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:800;color:var(--navy);margin-bottom:4px;}
+.login-box .sub{font-size:.82rem;color:var(--muted);margin-bottom:20px;}
+
+/* CARDS */
+.card{background:var(--surface);border-radius:var(--r-lg);border:1px solid var(--border);overflow:hidden;margin-bottom:0;}
+
+/* TABS */
+.tabs{display:flex;gap:0;border-bottom:2px solid var(--border);overflow-x:auto;scrollbar-width:none;padding:0 2px;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{padding:10px 16px;border:none;background:none;font-size:.82rem;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:var(--t);white-space:nowrap;}
+.tab.active{color:var(--violet);border-bottom-color:var(--violet);}
+.tab-body{padding:18px;}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+/* FORMS */
+.fg{margin-bottom:13px;}
+.fg label,.flbl{font-size:.71rem;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em;}
+.fg input,.fg select,.fg textarea,.fi{width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:var(--r-sm);font-size:.88rem;color:var(--ink);transition:border var(--t);background:var(--surface);min-height:44px;}
+.fg input:focus,.fg select:focus,.fg textarea:focus,.fi:focus{outline:none;border-color:var(--blue);}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.grid3{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;}
+@media(max-width:580px){.grid2{grid-template-columns:1fr;}.grid3{grid-template-columns:1fr;}}
+.err-msg{font-size:.75rem;color:var(--red);margin-top:4px;display:none;}
+.ok-msg {font-size:.75rem;color:var(--green);margin-top:4px;display:none;}
+
+/* BUTTONS */
+.btn{padding:10px 16px;border:none;border-radius:var(--r-sm);font-size:.84rem;font-weight:700;cursor:pointer;transition:var(--t);min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;}
+.btn-primary{background:var(--green);color:#fff;}      .btn-primary:hover{background:var(--green-d);}
+.btn-violet {background:var(--violet);color:#fff;}     .btn-violet:hover{background:#6d28d9;}
+.btn-blue   {background:var(--blue);color:#fff;}       .btn-blue:hover{background:var(--blue-d);}
+.btn-amber  {background:var(--amber);color:#fff;}      .btn-amber:hover{background:#b45309;}
+.btn-ghost  {background:var(--bg);border:1.5px solid var(--border);color:var(--muted);}  .btn-ghost:hover{background:var(--bg2);}
+.btn-danger {background:none;border:1.5px solid #fca5a5;color:var(--red);font-size:.76rem;padding:5px 10px;min-height:34px;}
+.btn-danger:hover{background:var(--red-lt);}
+.btn-sm{padding:5px 11px;font-size:.76rem;min-height:32px;}
+.btn-full{width:100%;}
+
+/* TABLES */
+.tbl{width:100%;border-collapse:collapse;font-size:.82rem;}
+.tbl th{background:var(--bg);padding:9px 12px;text-align:left;font-weight:700;font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--border);}
+.tbl td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:middle;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:var(--bg);}
+.tbl-wrap{overflow-x:auto;}
+.mono{font-family:'JetBrains Mono',monospace;font-size:.77rem;color:var(--violet);background:var(--violet-lt);padding:2px 7px;border-radius:5px;}
+
+/* CHIPS */
+.chip{padding:3px 8px;border-radius:12px;font-size:.67rem;font-weight:700;letter-spacing:.02em;}
+.ch-emp  {background:var(--amber-lt);color:var(--amber);border:1px solid #fde68a;}
+.ch-alu  {background:var(--blue-lt); color:var(--blue); border:1px solid #bfdbfe;}
+.ch-admin{background:var(--violet-lt);color:var(--violet);border:1px solid #ddd6fe;}
+.ch-done {background:#ecfdf5;color:#166534;border:1px solid #86efac;}
+.ch-cat  {background:#fdf4ff;color:#7e22ce;border:1px solid #e9d5ff;}
+
+/* STAT GRID */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin-bottom:18px;}
+.stat-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:14px;text-align:center;}
+.s-ico{font-size:1.3rem;margin-bottom:4px;}
+.s-num{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--navy);}
+.s-lbl{font-size:.69rem;color:var(--muted);font-weight:600;margin-top:2px;}
+
+/* PROGRESS BAR */
+.prog-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:.8rem;}
+.prog-bar{flex:1;height:8px;background:var(--bg2);border-radius:4px;overflow:hidden;}
+.prog-fill{height:100%;background:var(--violet);border-radius:4px;transition:width .4s ease;}
+
+/* ATTEMPT DOTS */
+.attempt-dots{display:flex;gap:5px;margin-top:5px;}
+.attempt-dot{width:8px;height:8px;border-radius:50%;background:var(--border);transition:background .3s;}
+.attempt-dot.filled{background:var(--red);}
+.lockout-msg{background:var(--red-lt);border:1px solid #fca5a5;border-radius:var(--r-sm);padding:9px 12px;font-size:.78rem;color:var(--red);font-weight:600;margin-top:6px;display:none;line-height:1.5;}
+
+/* MODAL */
+.overlay{display:none;position:fixed;inset:0;background:rgba(10,14,26,.72);z-index:400;align-items:flex-end;justify-content:center;backdrop-filter:blur(4px);}
+.overlay.show{display:flex;animation:fade-in .2s ease;}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+.modal{background:var(--surface);width:100%;max-width:560px;border-radius:var(--r-xl) var(--r-xl) 0 0;padding:24px 20px calc(20px + var(--sab));box-shadow:var(--sh-lg);max-height:92dvh;overflow-y:auto;animation:slide-up .28s cubic-bezier(.32,.72,0,1);}
+@media(min-width:600px){.overlay{align-items:center;}.modal{border-radius:var(--r-xl);padding:26px;max-height:90vh;}}
+@keyframes slide-up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.modal h3{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;color:var(--navy);margin-bottom:14px;}
+.modal-drag{width:40px;height:4px;background:var(--border2);border-radius:4px;margin:0 auto 16px;}
+.modal-btns{display:flex;gap:9px;margin-top:14px;flex-direction:column;}
+@media(min-width:400px){.modal-btns{flex-direction:row;}}
+
+/* DANGER ZONE */
+.danger-zone{background:var(--red-lt);border:1px solid #fca5a5;border-radius:var(--r);padding:16px;}
+.danger-zone h4{font-family:'Syne',sans-serif;font-size:.82rem;font-weight:700;color:var(--red);margin-bottom:10px;}
+
+/* LEADERBOARD */
+.lb-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--border);}
+.lb-row:last-child{border-bottom:none;}
+.lb-pos{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;flex-shrink:0;}
+.lb-p1{background:#fef9c3;color:#92400e;border:2px solid var(--gold);}
+.lb-p2{background:#f8fafc;color:#475569;border:2px solid var(--silver);}
+.lb-p3{background:#fef3c7;color:#78350f;border:2px solid var(--bronze);}
+.lb-pn{background:var(--bg);color:var(--muted);border:1.5px solid var(--border);}
+.lb-info{flex:1;}
+.lb-uname{font-size:.83rem;font-weight:700;color:var(--navy);}
+.lb-rname{font-size:.74rem;color:var(--muted);}
+.lb-stats{text-align:right;font-size:.78rem;}
+
+/* BOTTOM NAV */
+.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);padding:8px 16px calc(8px + var(--sab));z-index:300;grid-template-columns:repeat(3,1fr);}
+@media(max-width:700px){.bottom-nav{display:grid;}}
+.bn-btn{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;padding:6px 4px;border-radius:var(--r-sm);font-size:.6rem;font-weight:600;color:var(--muted);transition:var(--t);min-height:52px;text-decoration:none;}
+.bn-btn.active{color:var(--navy);}
+.bn-ico{font-size:1.25rem;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr">
+    <a class="logo" href="forum.html">
+      <div class="logo-mark">TH</div>
+      TechHelp <span>UCRISH</span>
+    </a>
+    <span class="hdr-title" id="hdrTitle">Panel de Administrador</span>
+    <div style="display:flex;gap:6px;">
+      <span id="hdr_user" style="font-size:.72rem;color:rgba(255,255,255,.65);align-self:center;display:none;"></span>
+      <button class="btn-hdr btn-ghost-hdr" id="logoutBtnHdr" style="display:none" onclick="doLogout()">Salir</button>
+      <a class="btn-hdr btn-ghost-hdr" href="forum.html">← Foro</a>
+    </div>
+  </div>
+</header>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- ═══ LOGIN ═══ -->
+<div id="loginScreen">
+  <div class="login-screen">
+    <div class="login-box">
+      <h2>🔒 Acceso Administrador</h2>
+      <p class="sub">Solo personal autorizado.</p>
+      <div class="fg"><label>Usuario</label><input class="fi" type="text" id="al_user" placeholder="admin" autocomplete="off"></div>
+      <div class="fg"><label>Contraseña</label><input class="fi" type="password" id="al_pw" placeholder="Contraseña" autocomplete="current-password" onkeydown="if(event.key==='Enter')loginAdmin()"></div>
+      <div class="attempt-dots" id="al_dots"></div>
+      <div class="lockout-msg" id="al_lockout"></div>
+      <div id="al_err" class="err-msg">Credenciales incorrectas.</div>
+      <button class="btn btn-violet btn-full" style="margin-top:16px" id="al_btn" onclick="loginAdmin()">Ingresar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PANEL ═══ -->
+<div id="adminPanel" style="display:none" class="main">
+  <div class="card">
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('alumnos',this)">👨‍🎓 Alumnos</button>
+      <button class="tab" onclick="switchTab('posts',this)">💬 Posts</button>
+      <button class="tab" onclick="switchTab('leaderboard',this)">🏆 Ranking</button>
+      <button class="tab" onclick="switchTab('stats',this)">📊 Stats</button>
+      <button class="tab" onclick="switchTab('exportar',this)">📁 Exportar</button>
+      <button class="tab" onclick="switchTab('seguridad',this)">🔒 Seguridad</button>
+    </div>
+    <div class="tab-body">
+      <div class="tab-panel active" id="tp_alumnos"></div>
+      <div class="tab-panel"        id="tp_posts"></div>
+      <div class="tab-panel"        id="tp_leaderboard"></div>
+      <div class="tab-panel"        id="tp_stats"></div>
+      <div class="tab-panel"        id="tp_exportar"></div>
+      <div class="tab-panel"        id="tp_seguridad"></div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav" id="bottomNav" style="display:none">
+  <a class="bn-btn" href="forum.html"><span class="bn-ico">🏠</span>Foro</a>
+  <button class="bn-btn active"><span class="bn-ico">⚙️</span>Admin</button>
+  <button class="bn-btn" onclick="doLogout()"><span class="bn-ico">🚪</span>Salir</button>
+</nav>
+
+<!-- MODAL: ver post detalle desde admin -->
+<div class="overlay" id="ov_post" onclick="if(event.target.id==='ov_post')closeOv('ov_post')">
+  <div class="modal">
+    <div class="modal-drag"></div>
+    <div id="post_detail"></div>
+    <div class="modal-btns" style="margin-top:16px">
+      <button class="btn btn-ghost btn-full" onclick="closeOv('ov_post')">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script src="db.js"></script>
+<script>
+/* ════ HELPERS ══════════════════════════ */
+function openOv(id)  { document.getElementById(id).classList.add('show'); }
+function closeOv(id) { document.getElementById(id).classList.remove('show'); }
+
+function toast(msg, type = '') {
+  const w = document.getElementById('toastWrap');
+  const t = document.createElement('div');
+  t.className = 'toast' + (type ? ' '+type : '');
+  t.textContent = msg;
+  w.appendChild(t);
+  setTimeout(() => { t.style.opacity='0'; t.style.transition='opacity .3s'; setTimeout(()=>t.remove(),350); }, 2800);
+}
+
+/* ════ LOGIN ════════════════════════════ */
+async function loginAdmin() {
+  const rl = DB.rl_check('admin_login');
+  const btn = document.getElementById('al_btn');
+  if (rl.blocked) {
+    document.getElementById('al_lockout').style.display='block';
+    document.getElementById('al_lockout').textContent=`Bloqueado. Espera ${rl.secs} s.`;
+    btn.disabled = true; return;
+  }
+  const u  = (document.getElementById('al_user').value||'').trim();
+  const pw = document.getElementById('al_pw').value;
+  const ok = await DB.admin_verify(pw);
+  if (u !== DB.ADMIN_USER || !ok) {
+    const count = DB.rl_fail('admin_login');
+    document.getElementById('al_dots').innerHTML = DB.rl_dots_html(count);
+    document.getElementById('al_err').style.display = 'block';
+    if (count >= DB.MAX_ATTEMPTS) {
+      document.getElementById('al_lockout').style.display='block';
+      document.getElementById('al_lockout').textContent='Demasiados intentos. Bloqueado 3 min.';
+      btn.disabled = true;
+    }
+    return;
+  }
+  DB.rl_clear('admin_login');
+  DB.session_set('Admin','admin');
+  enterPanel();
+}
+
+function enterPanel() {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('adminPanel').style.display  = '';
+  document.getElementById('logoutBtnHdr').style.display = '';
+  document.getElementById('hdr_user').style.display    = '';
+  document.getElementById('hdr_user').textContent      = '👤 Admin';
+  document.getElementById('bottomNav').style.display   = 'grid';
+  buildAllTabs();
+}
+
+function doLogout() {
+  DB.session_clear();
+  document.getElementById('loginScreen').style.display = '';
+  document.getElementById('adminPanel').style.display  = 'none';
+  document.getElementById('logoutBtnHdr').style.display= 'none';
+  document.getElementById('hdr_user').style.display    = 'none';
+  document.getElementById('bottomNav').style.display   = 'none';
+  document.getElementById('al_user').value = '';
+  document.getElementById('al_pw').value   = '';
+}
+
+/* ════ TABS ═════════════════════════════ */
+function switchTab(name, btn) {
+  document.querySelectorAll('.tabs .tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  const el = document.getElementById('tp_'+name);
+  if (el) { el.classList.add('active'); buildTab(name); }
+}
+
+function buildAllTabs() {
+  document.querySelectorAll('.tab-panel.active').forEach(el => buildTab(el.id.replace('tp_','')));
+}
+
+function buildTab(name) {
+  const el = document.getElementById('tp_'+name);
+  if (!el) return;
+  if (name==='alumnos')    el.innerHTML = buildAlumnosTab();
+  if (name==='posts')      el.innerHTML = buildPostsTab();
+  if (name==='leaderboard')el.innerHTML = buildLeaderboardTab();
+  if (name==='stats')      el.innerHTML = buildStatsTab();
+  if (name==='exportar')   el.innerHTML = buildExportTab();
+  if (name==='seguridad')  el.innerHTML = buildSecTab();
+}
+
+/* ════════════════════════════════════════
+   TAB: ALUMNOS
+════════════════════════════════════════ */
+function buildAlumnosTab() {
+  const students = DB.students_all();
+  const map   = JSON.parse(localStorage.getItem('th_studentUserMap')||'{}');
+  const creds = JSON.parse(localStorage.getItem('th_credentials')||'{}');
+  const rows  = students.length === 0
+    ? '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:20px">Sin alumnos registrados.</td></tr>'
+    : students.map((s, i) => {
+        const u     = map[s.account] || '—';
+        const hasPw = !!creds[u];
+        return `<tr>
+          <td><span class="mono">${DB.esc(s.account)}</span></td>
+          <td>${DB.esc(s.name)}</td>
+          <td style="font-size:.78rem;color:var(--muted)">${DB.esc(u)}</td>
+          <td><span style="font-size:.73rem;font-weight:700;color:${hasPw?'var(--green)':'var(--muted)'}">${hasPw?'✅ Sí':'—'}</span></td>
+          <td style="display:flex;gap:6px;flex-wrap:wrap">
+            ${hasPw?`<button class="btn-danger btn-sm" onclick="resetPw('${DB.esc(u)}')">Reset pw</button>`:''}
+            <button class="btn-danger btn-sm" onclick="delStudent(${i})">Eliminar</button>
+          </td>
+        </tr>`;
+      }).join('');
+  return `
+    <p style="font-size:.81rem;color:var(--muted);margin-bottom:14px">Alumnos autorizados para dar soporte técnico en la feria.</p>
+    <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:16px">
+      <p style="font-size:.74rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px">Agregar alumno</p>
+      <div class="grid3">
+        <div><span class="flbl">Número de cuenta</span><input class="fi" id="new_acc" placeholder="20231234" maxlength="20" inputmode="numeric"></div>
+        <div><span class="flbl">Nombre completo</span><input class="fi" id="new_name" placeholder="Nombre y apellido" maxlength="80"></div>
+        <button class="btn btn-violet" onclick="addStudent()">+ Agregar</button>
+      </div>
+      <div id="add_msg" class="err-msg" style="margin-top:8px"></div>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>Nº Cuenta</th><th>Nombre</th><th>Usuario</th><th>Contraseña</th><th>Acciones</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+    <div style="margin-top:16px;background:var(--blue-lt);border:1px solid var(--blue-mid);border-radius:var(--r);padding:14px">
+      <p style="font-size:.79rem;font-weight:700;color:#1e40af;margin-bottom:4px">📥 Importar desde CSV</p>
+      <p style="font-size:.74rem;color:#3b82f6;margin-bottom:8px">Formato: <code>cuenta,nombre</code> — una por línea, sin encabezado.</p>
+      <input type="file" accept=".csv" onchange="importCSV(this)" style="font-size:.8rem">
+    </div>`;
+}
+
+function addStudent() {
+  const acc  = (document.getElementById('new_acc').value||'').trim();
+  const name = (document.getElementById('new_name').value||'').trim();
+  const msg  = document.getElementById('add_msg');
+  if (!acc||!name) { msg.style.cssText='display:block;color:var(--red)'; msg.textContent='Completa los dos campos.'; return; }
+  if (!DB.students_add(acc,name)) { msg.style.cssText='display:block;color:var(--red)'; msg.textContent='Ese número de cuenta ya existe.'; return; }
+  msg.style.cssText='display:block;color:var(--green)'; msg.textContent=`✅ ${name} agregado.`;
+  document.getElementById('new_acc').value = '';
+  document.getElementById('new_name').value = '';
+  buildTab('alumnos');
+}
+
+function delStudent(idx) {
+  if (!confirm('¿Eliminar este alumno? Su sesión se conservará si ya inició.')) return;
+  DB.students_delete(idx);
+  toast('Alumno eliminado','tok'); buildTab('alumnos');
+}
+
+function resetPw(username) {
+  if (!confirm(`¿Resetear la contraseña de ${username}? Deberá crear una nueva al ingresar.`)) return;
+  DB.students_reset_password(username);
+  toast('Contraseña reseteada ✓','tok'); buildTab('alumnos');
+}
+
+function importCSV(input) {
+  const file = input.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const lines = e.target.result.split('\n').filter(l=>l.trim());
+    let added=0, skipped=0;
+    lines.forEach(line => {
+      const [acc, name] = line.split(',').map(s=>s.trim());
+      if (!acc||!name||acc==='cuenta') return;
+      DB.students_add(acc,name) ? added++ : skipped++;
+    });
+    toast(`CSV: ${added} agregados, ${skipped} duplicados.`,'tok');
+    buildTab('alumnos');
+  };
+  reader.readAsText(file);
+}
+
+/* ════════════════════════════════════════
+   TAB: POSTS
+════════════════════════════════════════ */
+function buildPostsTab() {
+  const posts = DB.posts_all();
+  if (!posts.length) return '<p style="color:var(--muted);font-size:.84rem;padding:10px 0">No hay posts publicados.</p>';
+
+  return posts.slice().reverse().map((p, ri) => {
+    const pi = posts.length - 1 - ri;
+    const totalLikes = (p.replies||[]).reduce((s,_,rIdx)=>s+DB.likes_count(pi,rIdx),0);
+    return `<div style="padding:13px 0;border-bottom:1px solid var(--border)">
+      <div style="font-weight:700;color:var(--navy);font-size:.85rem;margin-bottom:4px">${DB.esc(p.title)}</div>
+      <div style="font-size:.73rem;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
+        ${DB.chip_role(p.username)} ${DB.esc(p.username)} · ${DB.fmt_date(p.date)}
+        ${p.category?`<span class="chip ch-cat">📂 ${DB.esc(p.category)}</span>`:''}
+        ${p.closed?'<span class="chip ch-done">✅</span>':'<span style="font-size:.7rem;color:var(--amber);font-weight:700">🔓 Abierto</span>'}
+        <span style="background:var(--bg);border:1px solid var(--border);padding:2px 6px;border-radius:5px;font-size:.7rem">💬 ${(p.replies||[]).length}</span>
+        ${totalLikes?`<span style="background:var(--red-lt);border:1px solid #fca5a5;padding:2px 6px;border-radius:5px;font-size:.7rem;color:var(--red)">❤️ ${totalLikes}</span>`:''}
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+        <select onchange="adminSetCat(${pi},this.value)" style="padding:4px 8px;border:1.5px solid var(--border);border-radius:5px;font-size:.75rem;min-height:32px">
+          <option value="">📂 Categoría</option>
+          ${DB.CATEGORIES.map(c=>`<option value="${c}"${p.category===c?' selected':''}>${c}</option>`).join('')}
+        </select>
+        ${!p.closed
+          ?`<button class="btn btn-sm btn-primary" onclick="adminClose(${pi})">✅ Cerrar</button>`
+          :`<button class="btn btn-sm btn-amber" onclick="adminReopen(${pi})">↩ Reabrir</button>`}
+        <button class="btn btn-sm btn-blue" onclick="viewPost(${pi})">Ver</button>
+        <button class="btn-danger btn-sm" onclick="adminDel(${pi})">Eliminar</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function adminSetCat(pi,cat){ if(!cat)return; DB.posts_set_category(pi,cat); toast('Categoría asignada','tok'); buildTab('posts');}
+function adminClose(pi)   { DB.posts_close(pi,'Admin'); toast('Ticket cerrado ✓','tok'); buildTab('posts'); buildTab('stats');}
+function adminReopen(pi)  { DB.posts_reopen(pi); toast('Ticket reabierto ✓','tok'); buildTab('posts');}
+function adminDel(pi)     { if(!confirm('¿Eliminar este post?'))return; DB.posts_delete(pi); toast('Post eliminado','tok'); buildTab('posts'); buildTab('stats');}
+
+function viewPost(pi) {
+  const p = DB.posts_get(pi); if (!p) return;
+  const rHTML = (p.replies||[]).map(r=>`
+    <div style="background:var(--bg);border-radius:var(--r-sm);padding:10px;margin-bottom:8px">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;font-size:.73rem;color:var(--muted);margin-bottom:5px">
+        ${DB.chip_role(r.username)} <strong>${DB.esc(r.username)}</strong> · ${DB.time_ago(r.date)}
+      </div>
+      <div style="font-size:.84rem;line-height:1.65;white-space:pre-line;color:var(--ink2)">${DB.esc(r.text)}</div>
+    </div>`).join('');
+  document.getElementById('post_detail').innerHTML = `
+    <h3 style="font-family:'Syne',sans-serif;font-size:.98rem;font-weight:800;color:var(--navy);margin-bottom:8px">${DB.esc(p.title)}</h3>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;font-size:.73rem;color:var(--muted)">
+      ${DB.chip_role(p.username)} ${DB.esc(p.username)} · ${DB.fmt_date(p.date)}
+      ${p.closed?'<span class="chip ch-done">✅ Resuelto</span>':''}
+    </div>
+    <div style="background:var(--bg);border-radius:var(--r-sm);padding:12px;font-size:.86rem;line-height:1.7;white-space:pre-line;color:var(--ink2);margin-bottom:14px">${DB.esc(p.desc)}</div>
+    <p style="font-size:.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">Respuestas (${(p.replies||[]).length})</p>
+    ${rHTML||'<p style="font-size:.82rem;color:var(--muted)">Sin respuestas aún.</p>'}`;
+  openOv('ov_post');
+}
+
+/* ════════════════════════════════════════
+   TAB: LEADERBOARD
+════════════════════════════════════════ */
+function buildLeaderboardTab() {
+  const lb = DB.leaderboard_data(20);
+  if (!lb.length) return '<p style="color:var(--muted);font-size:.84rem;padding:10px 0">Aún no hay likes dados.</p>';
+  const medals = ['🥇','🥈','🥉'];
+  const posClass = i => i < 3 ? `lb-pos lb-p${i+1}` : 'lb-pos lb-pn';
+  return `
+    <p style="font-size:.81rem;color:var(--muted);margin-bottom:14px">Ranking de alumnos basado en ❤️ recibidos de los emprendedores.</p>
+    ${lb.map((e,i)=>`
+      <div class="lb-row">
+        <div class="${posClass(i)}">${i<3?medals[i]:i+1}</div>
+        <div class="lb-info">
+          <div class="lb-uname">${DB.esc(e.username)}</div>
+          <div class="lb-rname">👤 ${DB.esc(e.name)}</div>
+        </div>
+        <div class="lb-stats">
+          <div style="color:var(--red);font-weight:700">❤️ ${e.likes}</div>
+          <div style="color:var(--muted);font-size:.73rem">💬 ${e.replies} resp.</div>
+        </div>
+      </div>`).join('')}
+    <button class="btn btn-ghost" style="font-size:.79rem;margin-top:12px;width:100%" onclick="buildTab('leaderboard')">🔄 Actualizar</button>`;
+}
+
+/* ════════════════════════════════════════
+   TAB: STATS
+════════════════════════════════════════ */
+function buildStatsTab() {
+  const s = DB.stats_global();
+  const catRows = Object.entries(s.catCounts).sort((a,b)=>b[1]-a[1]).map(([cat,n])=>{
+    const pct = s.totalPosts > 0 ? Math.round(n/s.totalPosts*100) : 0;
+    return `<div class="prog-row">
+      <span style="width:110px;font-size:.79rem;color:var(--ink2)">${cat}</span>
+      <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
+      <span style="font-size:.79rem;font-weight:700;color:var(--navy)">${n}</span>
+    </div>`;
+  }).join('');
+  return `
+    <div class="stat-grid">
+      ${sc('💬','Posts',s.totalPosts)}${sc('📝','Respuestas',s.totalReplies)}
+      ${sc('❤️','Likes',s.totalLikes)}${sc('✅','Resueltos',s.closedPosts)}
+      ${sc('🔓','Abiertos',s.openPosts)}${sc('🎓','Alumnos',s.totalStudents)}
+      ${sc('⏱️','Resp. prom.',s.avgMin==='—'?'—':s.avgMin+' min')}
+    </div>
+    ${catRows ? `<div style="background:var(--bg);border-radius:var(--r);border:1px solid var(--border);padding:16px">
+      <p style="font-size:.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">Temas por categoría</p>
+      ${catRows}</div>` : ''}
+    <p style="font-size:.73rem;color:var(--muted);margin-top:12px">💾 Datos en localStorage de este navegador.</p>
+    <button class="btn btn-ghost" style="font-size:.79rem;margin-top:10px" onclick="buildTab('stats')">🔄 Actualizar</button>`;
+}
+function sc(ico,lbl,val){return `<div class="stat-card"><div class="s-ico">${ico}</div><div class="s-num">${val}</div><div class="s-lbl">${lbl}</div></div>`;}
+
+/* ════════════════════════════════════════
+   TAB: EXPORTAR
+════════════════════════════════════════ */
+function buildExportTab() {
+  return `
+    <p style="font-size:.83rem;color:var(--muted);margin-bottom:18px">Descarga los datos de la feria en formato CSV, compatible con Excel y Google Sheets.</p>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      ${expRow('📋','Posts del foro','Todas las consultas con respuestas, likes y estado','posts')}
+      ${expRow('👨‍🎓','Lista de alumnos','Alumnos registrados, usuarios asignados y estado de contraseña','students')}
+      ${expRow('🏆','Leaderboard','Ranking de alumnos por ❤️ recibidos','leaderboard')}
+    </div>`;
+}
+function expRow(ico,title,desc,type){
+  return `<div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <div><p style="font-size:.84rem;font-weight:700;color:var(--ink2)">${ico} ${title}</p><p style="font-size:.75rem;color:var(--muted)">${desc}</p></div>
+    <button class="btn btn-blue btn-sm" onclick="downloadCSV('${type}')">⬇ Descargar</button>
+  </div>`;
+}
+function downloadCSV(type) {
+  const map = {
+    posts:      [DB.export_posts_csv,      'posts_feria.csv'],
+    students:   [DB.export_students_csv,   'alumnos.csv'],
+    leaderboard:[DB.export_leaderboard_csv,'leaderboard.csv']
+  };
+  const [fn, name] = map[type];
+  DB.trigger_download_csv(fn(), 'techhelp_' + name);
+  toast('CSV descargado ✓','tok');
+}
+
+/* ════════════════════════════════════════
+   TAB: SEGURIDAD
+════════════════════════════════════════ */
+function buildSecTab() {
+  const creds = JSON.parse(localStorage.getItem('th_credentials')||'{}');
+  const credRows = Object.keys(creds).map(u=>`
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:.8rem">
+      <span>${DB.chip_role(u)} <strong>${DB.esc(u)}</strong></span>
+      <button class="btn-danger btn-sm" onclick="resetPw('${DB.esc(u)}')">Reset</button>
+    </div>`).join('');
+  return `
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="background:var(--violet-lt);border:1px solid #ddd6fe;border-radius:var(--r);padding:16px">
+        <p style="font-family:'Syne',sans-serif;font-size:.84rem;font-weight:700;color:var(--violet);margin-bottom:12px">🔒 Cambiar contraseña de administrador</p>
+        <div class="grid2">
+          <div><span class="flbl">Nueva contraseña (mín. 6)</span><input type="password" class="fi" id="adm_pw1" placeholder="Nueva contraseña" autocomplete="new-password"></div>
+          <div><span class="flbl">Confirmar</span><input type="password" class="fi" id="adm_pw2" placeholder="Confirmar" autocomplete="new-password"></div>
+        </div>
+        <div id="adm_pw_msg" style="font-size:.76rem;margin:6px 0;display:none"></div>
+        <button class="btn btn-violet" style="margin-top:10px" onclick="changeAdminPw()">Actualizar contraseña admin</button>
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:16px">
+        <p style="font-family:'Syne',sans-serif;font-size:.84rem;font-weight:700;color:var(--ink2);margin-bottom:10px">📋 Usuarios con contraseña configurada</p>
+        <div style="max-height:220px;overflow-y:auto">
+          ${Object.keys(creds).length===0 ? '<p style="font-size:.8rem;color:var(--muted)">Ninguno aún.</p>' : credRows}
+        </div>
+      </div>
+      <div class="danger-zone">
+        <h4>⚠️ Zona peligrosa</h4>
+        <p style="font-size:.78rem;color:var(--red);margin-bottom:10px;line-height:1.5">Estas acciones son irreversibles. Úsalas con cuidado.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn-danger" style="padding:8px 14px;font-size:.79rem" onclick="clearPosts()">🗑️ Borrar todos los posts</button>
+          <button class="btn-danger" style="padding:8px 14px;font-size:.79rem" onclick="clearAll()">💥 Resetear sistema completo</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+async function changeAdminPw() {
+  const p1  = document.getElementById('adm_pw1').value;
+  const p2  = document.getElementById('adm_pw2').value;
+  const msg = document.getElementById('adm_pw_msg');
+  if (p1.length < 6) { msg.style.cssText='display:block;color:var(--red)'; msg.textContent='Mínimo 6 caracteres.'; return; }
+  if (p1 !== p2)     { msg.style.cssText='display:block;color:var(--red)'; msg.textContent='No coinciden.'; return; }
+  await DB.admin_change_pw(p1);
+  msg.style.cssText='display:block;color:var(--green)'; msg.textContent='✅ Contraseña actualizada.';
+}
+
+function clearPosts() {
+  if (!confirm('¿Borrar TODOS los posts? Esta acción es irreversible.')) return;
+  ['posts','likes','empKeys','countEmp','countAlu','activity'].forEach(k=>localStorage.removeItem('th_'+k));
+  toast('Posts eliminados ✓','tok'); buildTab('posts'); buildTab('stats'); buildTab('leaderboard');
+}
+
+function clearAll() {
+  if (!confirm('¿RESETEAR TODO el sistema? Posts, alumnos, usuarios, contraseñas. IRREVERSIBLE.')) return;
+  if (!confirm('Segunda confirmación — esto borrará absolutamente todo.')) return;
+  Object.keys(localStorage).filter(k=>k.startsWith('th_')).forEach(k=>localStorage.removeItem(k));
+  location.reload();
+}
+
+/* ════ INIT ═════════════════════════════ */
+DB.init().then(() => {
+  // Si ya tiene sesión admin activa (recarga de página), entrar directo
+  if (DB.session_is_admin()) {
+    enterPanel();
+  }
+  // Limpiar estado del formulario de login
+  const rl = DB.rl_check('admin_login');
+  if (rl.blocked) {
+    document.getElementById('al_lockout').style.display = 'block';
+    document.getElementById('al_lockout').textContent   = `Bloqueado. Espera ${rl.secs} s.`;
+    document.getElementById('al_btn').disabled = true;
+  }
+  document.getElementById('al_dots').innerHTML = DB.rl_dots_html(rl.count);
+});
+
+// Refresh automático cada 20s cuando está en stats o leaderboard
+setInterval(() => {
+  if (!DB.session_is_admin()) return;
+  const active = document.querySelector('.tab-panel.active');
+  if (!active) return;
+  const name = active.id.replace('tp_','');
+  if (name === 'stats' || name === 'leaderboard' || name === 'posts') buildTab(name);
+}, 20000);
+
+// Sincronización entre pestañas
+window.addEventListener('storage', e => {
+  if (e.key?.startsWith('th_') && DB.session_is_admin()) {
+    const active = document.querySelector('.tab-panel.active');
+    if (active) buildTab(active.id.replace('tp_',''));
+  }
+});
+</script>
+</body>
+</html>

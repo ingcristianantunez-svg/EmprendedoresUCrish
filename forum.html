@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f1b4c">
+<title>TechHelp UCRISH — Foro</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ─── RESET ─────────────────────────────── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --navy:#0f1b4c; --navy2:#162260;
+  --blue:#2563eb; --blue-d:#1d4ed8; --blue-lt:#eff6ff; --blue-mid:#dbeafe;
+  --green:#059669; --green-d:#047857; --green-lt:#ecfdf5;
+  --amber:#d97706; --amber-lt:#fffbeb;
+  --red:#dc2626; --red-lt:#fff1f2;
+  --violet:#7c3aed; --violet-lt:#f5f3ff;
+  --gold:#f59e0b; --silver:#94a3b8; --bronze:#b45309;
+  --ink:#0a0e1a; --ink2:#1e2535; --ink3:#374151;
+  --muted:#6b7280; --muted2:#9ca3af;
+  --border:#e5e7eb; --border2:#d1d5db;
+  --surface:#fff; --bg:#f4f6fa; --bg2:#eef1f7;
+  --r-sm:6px; --r:10px; --r-lg:14px; --r-xl:20px;
+  --sh:0 4px 16px rgba(0,0,0,.1);
+  --sh-lg:0 12px 40px rgba(0,0,0,.15);
+  --t:.18s ease;
+  --sab:env(safe-area-inset-bottom,0px);
+}
+html{font-size:16px;-webkit-text-size-adjust:100%;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg); color:var(--ink);
+  min-height:100vh; min-height:100dvh;
+  padding-bottom:calc(64px + var(--sab));
+}
+button,input,select,textarea{font-family:inherit;}
+
+/* ─── HEADER ────────────────────────────── */
+header{
+  background:var(--navy); color:#fff;
+  position:sticky; top:0; z-index:200;
+  box-shadow:0 2px 20px rgba(10,14,26,.4);
+}
+.hdr{
+  max-width:1280px; margin:0 auto;
+  display:flex; align-items:center; gap:10px;
+  padding:0 16px; height:56px;
+}
+.logo{
+  font-family:'Syne',sans-serif; font-weight:800; font-size:1.1rem;
+  cursor:pointer; display:flex; align-items:center; gap:8px;
+  flex-shrink:0; color:#fff; text-decoration:none;
+}
+.logo-mark{
+  width:32px; height:32px; border-radius:8px;
+  background:linear-gradient(135deg,#4ade80,#22d3ee);
+  display:flex; align-items:center; justify-content:center;
+  font-size:.8rem; font-weight:900; color:var(--navy);
+}
+.logo-text span{color:#4ade80;}
+.hdr-center{flex:1; display:flex; align-items:center; gap:8px; justify-content:center;}
+.live-pill{
+  display:flex; align-items:center; gap:6px;
+  background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15);
+  padding:4px 12px; border-radius:30px;
+  font-size:.72rem; font-weight:600; color:rgba(255,255,255,.85);
+}
+.live-dot{
+  width:7px; height:7px; border-radius:50%;
+  background:#4ade80; animation:pulse-d 1.5s infinite;
+}
+@keyframes pulse-d{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.65)}}
+.stat-pill{
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12);
+  padding:3px 10px; border-radius:20px;
+  font-size:.7rem; font-weight:500; color:rgba(255,255,255,.65);
+}
+.hdr-right{display:flex; align-items:center; gap:6px;}
+.session-chip{
+  display:none; align-items:center; gap:5px;
+  background:rgba(255,255,255,.1); padding:4px 10px;
+  border-radius:20px; font-size:.72rem; font-weight:600;
+  color:rgba(255,255,255,.9); max-width:130px;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.btn-hdr{
+  border:none; padding:6px 12px; border-radius:var(--r-sm);
+  font-size:.76rem; font-weight:600; cursor:pointer; transition:var(--t);
+  white-space:nowrap;
+}
+.btn-ghost-hdr{background:rgba(255,255,255,.08); color:rgba(255,255,255,.85); border:1px solid rgba(255,255,255,.18);}
+.btn-ghost-hdr:hover{background:rgba(255,255,255,.16);}
+.btn-logout-hdr{background:none; color:rgba(255,255,255,.6); border:1px solid rgba(255,255,255,.2); border-radius:var(--r-sm); padding:4px 9px; cursor:pointer; font-size:.72rem; transition:var(--t);}
+.btn-logout-hdr:hover{color:#fff;}
+
+/* ─── LAYOUT ────────────────────────────── */
+.layout{
+  max-width:1280px; margin:0 auto;
+  display:grid; grid-template-columns:260px 1fr;
+  gap:20px; padding:18px 20px; align-items:start;
+}
+@media(max-width:900px){.layout{grid-template-columns:1fr; padding:12px;} .sidebar{display:none;}}
+
+/* ─── SIDEBAR ───────────────────────────── */
+.sidebar{display:flex; flex-direction:column; gap:14px;}
+.card{background:var(--surface); border-radius:var(--r-lg); border:1px solid var(--border); overflow:hidden;}
+.card-pad{padding:16px;}
+.sec-lbl{font-family:'Syne',sans-serif; font-size:.62rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:10px;}
+
+.lb-item{display:flex; align-items:center; gap:9px; padding:7px 8px; border-radius:var(--r-sm); transition:var(--t); position:relative;}
+.lb-item:hover{background:var(--bg);}
+.lb-rank{width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.72rem; font-weight:800; flex-shrink:0;}
+.lb-r1{background:#fef9c3; color:#92400e; border:2px solid var(--gold);}
+.lb-r2{background:#f8fafc; color:#475569; border:2px solid var(--silver);}
+.lb-r3{background:#fef3c7; color:#78350f; border:2px solid var(--bronze);}
+.lb-name{font-size:.8rem; font-weight:600; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--ink2);}
+.lb-score{font-size:.76rem; color:var(--red); font-weight:700;}
+.lb-tip{display:none; position:absolute; left:0; top:calc(100% + 5px); background:var(--navy); color:#fff; font-size:.74rem; font-weight:600; padding:6px 11px; border-radius:var(--r-sm); white-space:nowrap; z-index:50; box-shadow:var(--sh);}
+.lb-tip::before{content:''; position:absolute; top:-4px; left:13px; width:8px; height:8px; background:var(--navy); transform:rotate(45deg);}
+.lb-item:hover .lb-tip{display:block;}
+
+.btn-new-post{
+  width:100%; background:linear-gradient(135deg,var(--green),#10b981);
+  color:#fff; border:none; padding:13px 16px; border-radius:var(--r);
+  font-size:.9rem; font-weight:700; cursor:pointer; transition:var(--t);
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  box-shadow:0 4px 14px rgba(5,150,105,.25);
+}
+.btn-new-post:hover{filter:brightness(1.07); transform:translateY(-1px);}
+.btn-new-post:active{transform:scale(.98);}
+
+.info-card{background:var(--blue-lt); border:1px solid var(--blue-mid); border-radius:var(--r); padding:14px;}
+.info-card h3{font-family:'Syne',sans-serif; font-size:.78rem; font-weight:700; color:var(--navy); margin-bottom:4px;}
+.info-card p{font-size:.77rem; color:#1e40af; line-height:1.6;}
+
+.act-feed{max-height:190px; overflow-y:auto;}
+.act-item{display:flex; gap:7px; align-items:flex-start; padding:7px 0; border-bottom:1px solid var(--border); font-size:.75rem; color:var(--muted);}
+.act-item:last-child{border-bottom:none;}
+.act-ico{font-size:.85rem; flex-shrink:0; margin-top:1px;}
+.act-time{font-size:.68rem; color:var(--muted2); margin-top:2px;}
+
+/* ─── FORO PRINCIPAL ─────────────────────── */
+.forum-topbar{
+  background:var(--navy); color:#fff;
+  border-radius:var(--r-lg) var(--r-lg) 0 0;
+  padding:14px 20px;
+  display:flex; justify-content:space-between; align-items:center; gap:10px;
+}
+.forum-topbar h2{font-family:'Syne',sans-serif; font-size:.95rem; font-weight:800;}
+.forum-badge{background:rgba(255,255,255,.15); font-size:.7rem; font-weight:700; padding:4px 12px; border-radius:20px;}
+
+.search-wrap{
+  background:var(--surface); border-left:1px solid var(--border); border-right:1px solid var(--border);
+  padding:10px 18px;
+}
+.search-input{
+  width:100%; padding:9px 14px; border:1.5px solid var(--border);
+  border-radius:30px; font-size:.85rem; color:var(--ink); background:var(--bg); transition:border var(--t);
+}
+.search-input:focus{outline:none; border-color:var(--blue); background:var(--surface);}
+
+.filter-strip{
+  background:var(--surface); border-left:1px solid var(--border); border-right:1px solid var(--border);
+  padding:10px 18px; display:flex; gap:6px; flex-wrap:wrap; align-items:center;
+  overflow-x:auto; scrollbar-width:none;
+}
+.filter-strip::-webkit-scrollbar{display:none;}
+.filt{
+  padding:5px 12px; border:1.5px solid var(--border); border-radius:20px;
+  background:var(--surface); font-size:.73rem; font-weight:600;
+  color:var(--muted); cursor:pointer; transition:var(--t); white-space:nowrap; min-height:32px;
+}
+.filt:hover{border-color:var(--blue); color:var(--blue);}
+.filt.active{background:var(--navy); color:#fff; border-color:var(--navy);}
+.filt-div{width:1px; height:18px; background:var(--border); margin:0 2px; flex-shrink:0;}
+
+.posts-list{
+  background:var(--surface); border:1px solid var(--border);
+  border-top:none; border-radius:0 0 var(--r-lg) var(--r-lg);
+}
+.post-row{padding:15px 20px; border-bottom:1px solid var(--border); cursor:pointer; transition:var(--t);}
+.post-row:hover{background:#f8faff;}
+.post-row:last-child{border-bottom:none;}
+.post-row.closed{opacity:.72;}
+.post-row-top{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:4px;}
+.post-title{font-family:'Syne',sans-serif; font-size:.92rem; font-weight:700; color:var(--navy);}
+.post-meta{display:flex; gap:8px; flex-wrap:wrap; align-items:center; font-size:.73rem; color:var(--muted); margin-bottom:4px;}
+.post-excerpt{font-size:.82rem; color:var(--muted); line-height:1.55;}
+.st-tag{display:inline-flex; align-items:center; gap:3px; font-size:.72rem;}
+.st-tag.lk{color:var(--red); font-weight:700;}
+
+/* ─── CHIPS ─────────────────────────────── */
+.chip{padding:3px 8px; border-radius:12px; font-size:.67rem; font-weight:700; letter-spacing:.02em; flex-shrink:0;}
+.ch-emp  {background:var(--amber-lt); color:var(--amber); border:1px solid #fde68a;}
+.ch-alu  {background:var(--blue-lt);  color:var(--blue);  border:1px solid #bfdbfe;}
+.ch-admin{background:var(--violet-lt);color:var(--violet);border:1px solid #ddd6fe;}
+.ch-done {background:#ecfdf5; color:#166534; border:1px solid #86efac;}
+.ch-cat  {background:#fdf4ff; color:#7e22ce; border:1px solid #e9d5ff;}
+.ch-new  {background:#fee2e2; color:var(--red); border:1px solid #fca5a5;}
+
+.empty-w{padding:50px 20px; text-align:center; color:var(--muted);}
+.empty-ico{font-size:2.8rem; margin-bottom:10px;}
+.empty-w p{font-size:.88rem;}
+
+/* ─── DETALLE POST ───────────────────────── */
+.back-btn{
+  display:inline-flex; align-items:center; gap:5px;
+  background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25);
+  color:#fff; padding:6px 12px; border-radius:var(--r-sm);
+  font-size:.78rem; font-weight:600; cursor:pointer; transition:var(--t); min-height:36px;
+}
+.back-btn:hover{background:rgba(255,255,255,.24);}
+.detail-body{padding:18px; display:flex; flex-direction:column; gap:14px;}
+
+.q-block{background:linear-gradient(135deg,var(--bg),var(--bg2)); border:1px solid var(--border2); border-radius:var(--r); padding:16px;}
+.q-block h3{font-family:'Syne',sans-serif; font-size:1rem; font-weight:800; color:var(--navy); margin-bottom:7px;}
+.q-text{font-size:.88rem; line-height:1.7; white-space:pre-line; color:var(--ink2);}
+
+.sec-hdr{font-family:'Syne',sans-serif; font-size:.62rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); padding-bottom:8px; border-bottom:1px solid var(--border);}
+
+.reply-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--r); padding:14px;}
+.reply-meta{display:flex; align-items:center; gap:7px; flex-wrap:wrap; font-size:.73rem; color:var(--muted); margin-bottom:7px;}
+.reply-text{font-size:.86rem; line-height:1.65; white-space:pre-line; color:var(--ink2);}
+.like-btn{
+  display:inline-flex; align-items:center; gap:5px;
+  background:none; border:1.5px solid var(--border);
+  padding:6px 12px; border-radius:var(--r-sm);
+  font-size:.75rem; font-weight:600; color:var(--muted);
+  cursor:pointer; transition:var(--t); margin-top:9px; min-height:36px;
+}
+.like-btn:hover:not(:disabled){border-color:#fca5a5; color:var(--red); background:var(--red-lt);}
+.like-btn.liked{border-color:var(--red); color:var(--red); background:var(--red-lt);}
+.like-btn:disabled{opacity:.45; cursor:not-allowed;}
+
+/* barras */
+.bar{border-radius:var(--r); padding:13px 16px; display:flex; align-items:center; gap:10px;}
+.bar-green {background:var(--green-lt); border:1.5px solid #6ee7b7;}
+.bar-closed{background:var(--bg2); border:1.5px solid var(--border2); justify-content:center; text-align:center; flex-direction:column; gap:3px;}
+.bar-violet{background:var(--violet-lt); border:1.5px solid #ddd6fe; flex-wrap:wrap;}
+.bar-text  {font-size:.83rem; color:#065f46; font-weight:600; flex:1; line-height:1.5;}
+.bar-violet-text{font-size:.8rem; color:var(--violet); font-weight:700;}
+.btn-close-ticket{
+  background:var(--green); color:#fff; border:none;
+  padding:8px 15px; border-radius:var(--r-sm);
+  font-size:.8rem; font-weight:700; cursor:pointer; transition:var(--t); white-space:nowrap; min-height:38px;
+}
+.btn-close-ticket:hover{background:var(--green-d);}
+.cat-sel-inline{
+  padding:7px 10px; border:1.5px solid #ddd6fe; border-radius:var(--r-sm);
+  font-size:.8rem; color:var(--ink); background:var(--surface); flex:1; min-width:130px;
+}
+.cat-sel-inline:focus{outline:none; border-color:var(--violet);}
+.btn-assign-cat{
+  background:var(--violet); color:#fff; border:none;
+  padding:8px 13px; border-radius:var(--r-sm);
+  font-size:.78rem; font-weight:700; cursor:pointer; transition:var(--t); min-height:38px;
+}
+.btn-assign-cat:hover{background:#6d28d9;}
+
+/* reply form */
+.reply-form{background:var(--bg); border:1px solid var(--border); border-radius:var(--r); padding:16px;}
+.reply-form h4{font-family:'Syne',sans-serif; font-size:.85rem; font-weight:700; color:var(--navy); margin-bottom:12px;}
+.role-picker{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;}
+.role-opt{
+  padding:11px 8px; border:2px solid var(--border);
+  background:var(--surface); border-radius:var(--r-sm);
+  cursor:pointer; font-size:.8rem; font-weight:600; color:var(--muted);
+  transition:var(--t); text-align:center; min-height:44px;
+}
+.role-opt:hover{border-color:var(--blue); color:var(--blue);}
+.role-opt.sel-emp{border-color:var(--amber); color:var(--amber); background:var(--amber-lt);}
+.role-opt.sel-alu{border-color:var(--blue); color:var(--blue); background:var(--blue-lt);}
+.flabel{font-size:.72rem; font-weight:700; color:var(--muted); display:block; margin-bottom:5px; text-transform:uppercase; letter-spacing:.04em;}
+textarea.reply-area{
+  width:100%; padding:11px 12px; border:1.5px solid var(--border);
+  border-radius:var(--r-sm); font-size:.86rem; resize:vertical; min-height:90px;
+  transition:border var(--t); color:var(--ink); background:var(--surface);
+}
+textarea.reply-area:focus{outline:none; border-color:var(--blue);}
+.char-count{font-size:.7rem; color:var(--muted2); text-align:right; margin-top:3px;}
+.char-count.near{color:var(--amber);}
+.char-count.over{color:var(--red);}
+.btn-send{
+  width:100%; padding:13px; margin-top:10px;
+  background:linear-gradient(135deg,var(--blue),var(--blue-d));
+  border:none; border-radius:var(--r-sm); color:#fff;
+  font-size:.88rem; font-weight:700; cursor:pointer; transition:var(--t); min-height:46px;
+}
+.btn-send:hover{filter:brightness(1.08);}
+
+/* ─── MODALES ────────────────────────────── */
+.overlay{
+  display:none; position:fixed; inset:0;
+  background:rgba(10,14,26,.72); z-index:400;
+  align-items:flex-end; justify-content:center;
+  backdrop-filter:blur(4px);
+}
+.overlay.show{display:flex; animation:fade-in .2s ease;}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+.modal{
+  background:var(--surface); width:100%; max-width:480px;
+  border-radius:var(--r-xl) var(--r-xl) 0 0;
+  padding:24px 20px calc(20px + var(--sab));
+  box-shadow:var(--sh-lg); max-height:92dvh; overflow-y:auto;
+  animation:slide-up .28s cubic-bezier(.32,.72,0,1);
+}
+@media(min-width:560px){
+  .overlay{align-items:center;}
+  .modal{border-radius:var(--r-xl); padding:26px; max-height:90vh;}
+}
+@keyframes slide-up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.modal h3{font-family:'Syne',sans-serif; font-size:1rem; font-weight:800; color:var(--navy); margin-bottom:14px;}
+.modal-drag{width:40px; height:4px; background:var(--border2); border-radius:4px; margin:0 auto 16px;}
+.hint{font-size:.82rem; color:var(--muted); margin-bottom:14px; line-height:1.6;}
+.fg{margin-bottom:12px;}
+.fg label{font-size:.72rem; font-weight:700; color:var(--muted); display:block; margin-bottom:4px; text-transform:uppercase; letter-spacing:.04em;}
+.fg input,.fg select,.fg textarea{
+  width:100%; padding:11px 13px; border:1.5px solid var(--border);
+  border-radius:var(--r-sm); font-size:.9rem; color:var(--ink);
+  transition:border var(--t); background:var(--surface); min-height:46px;
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none; border-color:var(--blue);}
+.modal-btns{display:flex; gap:9px; margin-top:14px; flex-direction:column;}
+@media(min-width:400px){.modal-btns{flex-direction:row;}}
+.btn-primary{flex:1; padding:13px; background:var(--green); border:none; border-radius:var(--r-sm); color:#fff; font-size:.9rem; font-weight:700; cursor:pointer; transition:var(--t); min-height:46px;}
+.btn-primary:hover{background:var(--green-d);}
+.btn-ghost-m{padding:13px 16px; background:var(--bg); border:1.5px solid var(--border); border-radius:var(--r-sm); font-size:.9rem; font-weight:600; cursor:pointer; color:var(--muted); transition:var(--t); min-height:46px;}
+.btn-ghost-m:hover{background:var(--bg2);}
+.err-msg{font-size:.76rem; color:var(--red); margin-top:4px; display:none;}
+.ok-msg {font-size:.76rem; color:var(--green); margin-top:4px; display:none;}
+
+/* clave */
+.key-box{background:linear-gradient(135deg,#f0f9ff,#e0f2fe); border:2px dashed var(--blue); border-radius:var(--r); padding:20px; text-align:center; margin:12px 0;}
+.key-code{font-family:'JetBrains Mono',monospace; font-size:2rem; font-weight:700; color:var(--navy); letter-spacing:.18em; margin-bottom:4px;}
+.key-box p{font-size:.75rem; color:var(--muted);}
+.key-warn{background:var(--red-lt); border:1px solid #fca5a5; border-radius:var(--r-sm); padding:10px 12px; font-size:.78rem; color:var(--red); font-weight:600; margin-bottom:10px; display:flex; gap:6px; align-items:flex-start; line-height:1.5;}
+
+/* intentos */
+.attempt-dots{display:flex; gap:5px; margin-top:5px;}
+.attempt-dot{width:8px; height:8px; border-radius:50%; background:var(--border); transition:background .3s;}
+.attempt-dot.filled{background:var(--red);}
+.lockout-msg{background:var(--red-lt); border:1px solid #fca5a5; border-radius:var(--r-sm); padding:9px 12px; font-size:.78rem; color:var(--red); font-weight:600; margin-top:6px; display:none; line-height:1.5;}
+
+/* ─── BOTTOM NAV (móvil) ─────────────────── */
+.bottom-nav{
+  display:none; position:fixed; bottom:0; left:0; right:0;
+  background:var(--surface); border-top:1px solid var(--border);
+  padding:8px 16px calc(8px + var(--sab));
+  z-index:300; grid-template-columns:repeat(3,1fr);
+}
+@media(max-width:900px){.bottom-nav{display:grid;}}
+.bn-btn{
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+  background:none; border:none; cursor:pointer; padding:6px 4px;
+  border-radius:var(--r-sm); font-size:.6rem; font-weight:600;
+  color:var(--muted); transition:var(--t); min-height:52px;
+}
+.bn-btn.active{color:var(--navy);}
+.bn-ico{font-size:1.3rem;}
+.bn-new{background:var(--green); color:#fff; border-radius:var(--r); padding:8px 4px; box-shadow:0 4px 12px rgba(5,150,105,.3);}
+
+/* ─── TOAST ─────────────────────────────── */
+.toast-wrap{position:fixed; bottom:80px; left:50%; transform:translateX(-50%); z-index:500; display:flex; flex-direction:column; gap:8px; pointer-events:none;}
+.toast{background:var(--ink2); color:#fff; padding:10px 18px; border-radius:var(--r); font-size:.82rem; font-weight:600; box-shadow:var(--sh-lg); animation:t-in .25s ease; min-width:220px; text-align:center;}
+@keyframes t-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.toast.tok{background:var(--green-d);}
+.toast.ter{background:var(--red);}
+
+/* ─── RESPONSIVE ────────────────────────── */
+@media(max-width:600px){
+  .logo-text{display:none;}
+  .stat-pill{display:none;}
+  .post-title{font-size:.85rem;}
+  .detail-body{padding:14px;}
+  .key-code{font-size:1.6rem; letter-spacing:.12em;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="hdr">
+    <a class="logo" onclick="goHome();return false;" href="#">
+      <div class="logo-mark">TH</div>
+      <div class="logo-text">TechHelp <span>UCRISH</span></div>
+    </a>
+    <div class="hdr-center">
+      <div class="live-pill"><div class="live-dot"></div><span>Feria 2026</span></div>
+      <div class="stat-pill" id="hdr_stats">—</div>
+    </div>
+    <div class="hdr-right">
+      <div class="session-chip" id="sessionChip"></div>
+      <button class="btn-logout-hdr" id="logoutBtn" style="display:none" onclick="doLogout()">Salir</button>
+      <button class="btn-hdr btn-ghost-hdr" onclick="openNewPost()">+ Consulta</button>
+      <a class="btn-hdr btn-ghost-hdr" href="admin.html" style="text-decoration:none;">⚙️</a>
+    </div>
+  </div>
+</header>
+
+<!-- LAYOUT -->
+<div class="layout" id="mainLayout">
+  <aside class="sidebar">
+    <div class="card card-pad">
+      <div class="sec-lbl">🏆 Top soporte UCRISH</div>
+      <div id="leaderboard"><p style="font-size:.77rem;color:var(--muted);text-align:center;padding:8px 0;">Aún no hay ❤️ dados.</p></div>
+    </div>
+    <button class="btn-new-post" onclick="openNewPost()">💬 Nueva consulta</button>
+    <div class="info-card">
+      <h3>📌 ¿Cómo funciona?</h3>
+      <p>Publica tu duda técnica. Alumnos UCRISH verificados responden gratis. Dale ❤️ a la respuesta más útil.</p>
+    </div>
+    <div class="card card-pad">
+      <div class="sec-lbl">⚡ Actividad reciente</div>
+      <div class="act-feed" id="activityFeed"></div>
+    </div>
+  </aside>
+
+  <div id="forumWrap">
+    <div class="forum-topbar" id="forumTopbar">
+      <h2>Foro de Ayuda Técnica</h2>
+      <span class="forum-badge" id="postBadge">0 temas</span>
+    </div>
+    <div class="search-wrap">
+      <input class="search-input" type="search" id="searchInput" placeholder="🔍 Buscar consultas…" oninput="renderList()">
+    </div>
+    <div class="filter-strip" id="filterStrip"></div>
+    <div class="posts-list" id="postsBody">
+      <div class="empty-w"><div class="empty-ico">💬</div><p>Cargando…</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="bn-btn active" onclick="goHome()"><span class="bn-ico">🏠</span>Inicio</button>
+  <button class="bn-btn bn-new" onclick="openNewPost()"><span class="bn-ico">✏️</span>Nueva</button>
+  <a class="bn-btn" href="admin.html" style="text-decoration:none;"><span class="bn-ico">⚙️</span>Admin</a>
+</nav>
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- ════ MODALES ════ -->
+
+<!-- Nuevo post -->
+<div class="overlay" id="ov_newPost" onclick="bgClose(event,'ov_newPost')">
+  <div class="modal">
+    <div class="modal-drag"></div>
+    <h3>💬 Nueva consulta técnica</h3>
+    <p class="hint">Describe tu problema. Un alumno UCRISH te ayudará en breve.</p>
+    <div class="fg">
+      <label>Título del tema</label>
+      <input type="text" id="np_title" placeholder="Ej: Mi impresora no imprime recibos" maxlength="120">
+    </div>
+    <div class="fg">
+      <label>Descripción del problema</label>
+      <textarea id="np_desc" rows="4" placeholder="Explica qué ocurre, qué intentaste, qué errores ves…" maxlength="2000" oninput="charCount('np_desc','np_cc',2000)"></textarea>
+      <div class="char-count" id="np_cc">0 / 2000</div>
+    </div>
+    <div id="np_err" class="err-msg">Completa todos los campos (título mín. 5 chars, descripción mín. 10 chars).</div>
+    <div class="modal-btns">
+      <button class="btn-primary" onclick="submitNewPost()">Publicar consulta</button>
+      <button class="btn-ghost-m" onclick="closeOv('ov_newPost')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Mostrar clave -->
+<div class="overlay" id="ov_showKey">
+  <div class="modal">
+    <div class="modal-drag"></div>
+    <h3>🔑 Guarda tu clave de acceso</h3>
+    <div class="key-warn">⚠️ Esta clave NO se puede recuperar. Anótala o cópiala AHORA.</div>
+    <p class="hint">Usuario asignado: <strong id="sk_user"></strong>. Usa esta clave para cerrar el tema cuando tu problema sea resuelto.</p>
+    <div class="key-box">
+      <div class="key-code" id="sk_key">—</div>
+      <p>Clave secreta · Solo para cerrar este tema</p>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-primary" onclick="copyKeyAndClose()">📋 Copiar clave y continuar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Verificar clave emprendedor -->
+<div class="overlay" id="ov_empKey" onclick="bgClose(event,'ov_empKey')">
+  <div class="modal">
+    <div class="modal-drag"></div>
+    <h3>🔑 Verificar tu clave</h3>
+    <p class="hint">Ingresa la clave que recibiste cuando creaste este tema para cerrarlo.</p>
+    <div class="fg">
+      <label>Clave secreta</label>
+      <input type="password" id="ek_input" placeholder="Tu clave de 8 caracteres" autocomplete="off" maxlength="12">
+    </div>
+    <div class="attempt-dots" id="ek_dots"></div>
+    <div class="lockout-msg" id="ek_lockout"></div>
+    <div id="ek_err" class="err-msg">Clave incorrecta. Intenta de nuevo.</div>
+    <div class="modal-btns">
+      <button class="btn-primary" id="ek_btn" onclick="confirmEmpKey()">Verificar y cerrar</button>
+      <button class="btn-ghost-m" onclick="closeOv('ov_empKey')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Verificar número de cuenta alumno -->
+<div class="overlay" id="ov_accVerify" onclick="bgClose(event,'ov_accVerify')">
+  <div class="modal">
+    <div class="modal-drag"></div>
+    <h3>🎓 Verificación Alumno UCRISH</h3>
+    <p class="hint">Solo alumnos registrados pueden brindar soporte. Ingresa tu número de cuenta universitario.</p>
+    <div class="fg">
+      <label>Número de cuenta UCRISH</label>
+      <input type="text" id="av_input" placeholder="Ej: 20231234" inputmode="numeric" maxlength="20">
+    </div>
+    <div id="av_err" class="err-msg">Número de cuenta no encontrado. Contacta al administrador.</div>
+    <div class="modal-btns">
+      <button class="btn-primary" onclick="confirmAccVerify()">Verificar</button>
+      <button class="btn-ghost-m" onclick="closeOv('ov_accVerify')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Crear contraseña alumno -->
+<div class="overlay" id="ov_createPw" onclick="bgClose(event,'ov_createPw')">
+  <div class="modal">
+    <div class="modal-drag"></div>
+    <h3>🔐 Protege tu usuario</h3>
+    <p class="hint">Usuario asignado: <strong id="cpw_user"></strong>.<br>Crea una contraseña para que solo tú puedas responder con este usuario.</p>
+    <div class="fg">
+      <label>Contraseña (mín. 6 caracteres)</label>
+      <input type="password" id="cpw_1" placeholder="Elige una contraseña segura" autocomplete="new-password">
+    </div>
+    <div class="fg">
+      <label>Confirmar contraseña</label>
+      <input type="password" id="cpw_2" placeholder="Repite la contraseña" autocomplete="new-password">
+    </div>
+    <div id="cpw_err" class="err-msg"></div>
+    <div class="modal-btns">
+      <button class="btn-primary" onclick="confirmCreatePw()">Guardar y continuar</button>
+      <button class="btn-ghost-m" onclick="closeOv('ov_createPw')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Login alumno existente -->
+<div class="overlay" id="ov_loginPw" onclick="bgClose(event,'ov_loginPw')">
+  <div class="modal">
+    <div class="modal-drag"></div>
+    <h3>🔑 Acceso alumno</h3>
+    <p class="hint">El usuario <strong id="lpw_user"></strong> ya tiene contraseña configurada.</p>
+    <div class="fg">
+      <label>Contraseña</label>
+      <input type="password" id="lpw_input" placeholder="Tu contraseña" autocomplete="current-password">
+    </div>
+    <div class="attempt-dots" id="lpw_dots"></div>
+    <div class="lockout-msg" id="lpw_lockout"></div>
+    <div id="lpw_err" class="err-msg">Contraseña incorrecta.</div>
+    <div class="modal-btns">
+      <button class="btn-primary" id="lpw_btn" onclick="confirmLoginPw()">Entrar</button>
+      <button class="btn-ghost-m" onclick="closeOv('ov_loginPw')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Cambiar contraseña alumno -->
+<div class="overlay" id="ov_changePw" onclick="bgClose(event,'ov_changePw')">
+  <div class="modal">
+    <div class="modal-drag"></div>
+    <h3>🔄 Cambiar contraseña</h3>
+    <p class="hint">Usuario: <strong id="chpw_user"></strong></p>
+    <div class="fg"><label>Contraseña actual</label><input type="password" id="chpw_old" placeholder="Tu contraseña actual" autocomplete="current-password"></div>
+    <div class="fg"><label>Nueva contraseña (mín. 6)</label><input type="password" id="chpw_new1" placeholder="Nueva contraseña" autocomplete="new-password"></div>
+    <div class="fg"><label>Confirmar nueva contraseña</label><input type="password" id="chpw_new2" placeholder="Repite la nueva contraseña" autocomplete="new-password"></div>
+    <div id="chpw_err" class="err-msg"></div>
+    <div id="chpw_ok"  class="ok-msg"></div>
+    <div class="modal-btns">
+      <button class="btn-primary" onclick="confirmChangePw()">Actualizar contraseña</button>
+      <button class="btn-ghost-m" onclick="closeOv('ov_changePw')">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script src="db.js"></script>
+<script>
+/* ════ STATE ════════════════════════════ */
+let currentIdx   = -1;
+let activeFilter = 'all';
+let replyRole    = '';
+let pendingAction     = null;
+let pendingUsername   = '';
+let pendingType       = '';
+let pendingAccVerifyCb = null;
+let pendingCloseIdx   = -1;
+let changePwUser      = '';
+
+/* ════ HELPERS UI ═══════════════════════ */
+function openOv(id)  { document.getElementById(id).classList.add('show'); }
+function closeOv(id) { document.getElementById(id).classList.remove('show'); }
+function bgClose(e, id){ if (e.target.id === id) closeOv(id); }
+
+function toast(msg, type = '') {
+  const w = document.getElementById('toastWrap');
+  const t = document.createElement('div');
+  t.className = 'toast' + (type ? ' ' + type : '');
+  t.textContent = msg;
+  w.appendChild(t);
+  setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity .3s'; setTimeout(() => t.remove(), 350); }, 2800);
+}
+
+function charCount(inputId, counterId, max) {
+  const len = (document.getElementById(inputId)?.value || '').length;
+  const cc  = document.getElementById(counterId);
+  if (!cc) return;
+  cc.textContent = `${len} / ${max}`;
+  cc.className = 'char-count' + (len >= max ? ' over' : len >= max * .9 ? ' near' : '');
+}
+
+function updateHeaderStats() {
+  const posts   = DB.posts_all();
+  const replies = posts.reduce((s, p) => s + (p.replies || []).length, 0);
+  const el = document.getElementById('hdr_stats');
+  if (el) el.textContent = `${posts.length} tema${posts.length !== 1 ? 's' : ''} · ${replies} resp.`;
+}
+
+function updateSessionUI() {
+  const s   = DB.session_get();
+  const chip = document.getElementById('sessionChip');
+  const lb   = document.getElementById('logoutBtn');
+  if (s && chip) {
+    chip.style.display = 'flex';
+    chip.textContent   = `👤 ${s.username}`;
+    if (lb) lb.style.display = '';
+  } else if (chip) {
+    chip.style.display = 'none';
+    if (lb) lb.style.display = 'none';
+  }
+}
+
+function doLogout() { DB.session_clear(); updateSessionUI(); goHome(); }
+
+/* ════ LEADERBOARD ══════════════════════ */
+function renderLeaderboard() {
+  const lb = DB.leaderboard_data(3);
+  const el = document.getElementById('leaderboard');
+  if (!el) return;
+  if (!lb.length) { el.innerHTML = '<p style="font-size:.77rem;color:var(--muted);text-align:center;padding:8px 0;">Aún no hay ❤️ dados.</p>'; return; }
+  const ranks = ['🥇','🥈','🥉'], rk = ['lb-r1','lb-r2','lb-r3'];
+  el.innerHTML = lb.map((e, i) => `
+    <div class="lb-item">
+      <div class="lb-rank ${rk[i]}">${ranks[i]}</div>
+      <div class="lb-name">${DB.esc(e.username)}</div>
+      <div class="lb-score">❤️ ${e.likes}</div>
+      <div class="lb-tip">👤 ${DB.esc(e.name)}</div>
+    </div>`).join('');
+}
+
+/* ════ ACTIVIDAD ════════════════════════ */
+function renderActivity() {
+  const el  = document.getElementById('activityFeed');
+  if (!el) return;
+  const act = DB.activity_all(8);
+  if (!act.length) { el.innerHTML = '<p style="font-size:.76rem;color:var(--muted);">Sin actividad aún.</p>'; return; }
+  el.innerHTML = act.map(a => `
+    <div class="act-item">
+      <div class="act-ico">${a.icon}</div>
+      <div><div style="color:var(--ink2)">${DB.esc(a.text)}</div>
+      <div class="act-time">${DB.time_ago(a.time)}</div></div>
+    </div>`).join('');
+}
+
+/* ════ FILTER BAR ═══════════════════════ */
+function renderFilterBar() {
+  const strip = document.getElementById('filterStrip');
+  if (!strip) return;
+  const filters = [
+    {k:'all',l:'Todos'},{k:'open',l:'Abiertos'},{k:'closed',l:'✅ Resueltos'},'div',
+    ...DB.CATEGORIES.map(c => ({k:c,l:c}))
+  ];
+  strip.innerHTML = filters.map(f => {
+    if (f === 'div') return '<div class="filt-div"></div>';
+    return `<button class="filt${activeFilter===f.k?' active':''}" onclick="setFilter('${f.k}')">${f.l}</button>`;
+  }).join('');
+}
+function setFilter(k) { activeFilter = k; renderList(); }
+
+/* ════ HOME / LIST ══════════════════════ */
+function goHome() {
+  currentIdx = -1; replyRole = '';
+  document.getElementById('forumWrap').style.display = '';
+  renderLeaderboard(); renderActivity(); updateHeaderStats(); updateSessionUI(); renderFilterBar(); renderList();
+  document.getElementById('forumTopbar').innerHTML = '<h2>Foro de Ayuda Técnica</h2><span class="forum-badge" id="postBadge">0 temas</span>';
+  renderList();
+}
+
+function renderList() {
+  const allPosts = DB.posts_all();
+  const q = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
+  let indices = allPosts.map((_, i) => i);
+  if (activeFilter === 'open')   indices = indices.filter(i => !allPosts[i].closed);
+  else if (activeFilter === 'closed') indices = indices.filter(i => allPosts[i].closed);
+  else if (activeFilter !== 'all')    indices = indices.filter(i => allPosts[i].category === activeFilter);
+  if (q) indices = indices.filter(i => (allPosts[i].title + ' ' + allPosts[i].desc + ' ' + allPosts[i].username).toLowerCase().includes(q));
+
+  const badge = document.getElementById('postBadge');
+  if (badge) badge.textContent = `${indices.length} tema${indices.length !== 1 ? 's' : ''}`;
+
+  const body = document.getElementById('postsBody');
+  if (!body) return;
+  if (!indices.length) {
+    body.innerHTML = `<div class="empty-w"><div class="empty-ico">💬</div><p>${q ? 'Sin resultados para "'+DB.esc(q)+'".' : 'No hay temas aquí.'}</p></div>`;
+    return;
+  }
+  const now = Date.now();
+  body.innerHTML = [...indices].reverse().map(pi => {
+    const p = allPosts[pi];
+    const totalLikes = (p.replies || []).reduce((s, _, ri) => s + DB.likes_count(pi, ri), 0);
+    const isNew = (now - p.date) < 10 * 60 * 1000;
+    return `<div class="post-row${p.closed?' closed':''}" onclick="showPost(${pi})">
+      <div class="post-row-top">
+        ${DB.chip_role(p.username)}
+        ${p.closed ? '<span class="chip ch-done">✅ Resuelto</span>' : ''}
+        ${p.category ? `<span class="chip ch-cat">📂 ${DB.esc(p.category)}</span>` : ''}
+        ${isNew && !p.closed ? '<span class="chip ch-new">🔴 Nuevo</span>' : ''}
+        <span class="post-title">${DB.esc(p.title)}</span>
+      </div>
+      <div class="post-meta">
+        <span>👤 <strong>${DB.esc(p.username)}</strong></span>
+        <span>${DB.time_ago(p.date)}</span>
+        <span class="st-tag">💬 ${(p.replies||[]).length}</span>
+        ${totalLikes ? `<span class="st-tag lk">❤️ ${totalLikes}</span>` : ''}
+      </div>
+      <div class="post-excerpt">${DB.esc((p.desc||'').substring(0,130))}${(p.desc||'').length>130?'…':''}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ════ POST DETAIL ══════════════════════ */
+function showPost(idx) {
+  currentIdx = idx; replyRole = '';
+  const p = DB.posts_get(idx);
+  if (!p) return;
+  const session = DB.session_get();
+  renderLeaderboard(); renderActivity(); updateHeaderStats(); updateSessionUI(); renderFilterBar();
+
+  document.getElementById('forumTopbar').innerHTML = `
+    <div style="display:flex;align-items:center;gap:10px;width:100%">
+      <button class="back-btn" onclick="goHome()">← Volver</button>
+      <span style="font-size:.88rem;font-weight:600;">Detalle</span>
+    </div>`;
+
+  const isOwner   = session?.username === p.username;
+  const isAdmin   = DB.session_is_admin();
+  const isStudent = DB.session_is_student();
+  const canClose  = isAdmin || isOwner;
+  const canCat    = isAdmin || isStudent;
+
+  // Banner estado
+  let banner = '';
+  if (p.closed) {
+    banner = `<div class="bar bar-closed">
+      <p style="font-size:.88rem;font-weight:700;color:var(--ink3);">✅ Ticket Resuelto</p>
+      <small style="font-size:.74rem;color:var(--muted);">Cerrado el ${DB.fmt_date(p.closedAt)}${p.closedBy?' · por '+DB.esc(p.closedBy):''}</small>
+      ${isAdmin ? `<button style="margin-top:6px;background:var(--amber);color:#fff;border:none;padding:6px 14px;border-radius:var(--r-sm);font-size:.76rem;font-weight:700;cursor:pointer;min-height:32px" onclick="doReopen(${idx})">↩ Reabrir</button>` : ''}
+    </div>`;
+  } else if (canClose) {
+    banner = `<div class="bar bar-green">
+      <p class="bar-text">¿El problema fue resuelto? Cierra el tema para marcarlo como ✅ Resuelto.</p>
+      <button class="btn-close-ticket" onclick="requestClosePost(${idx})">Cerrar</button>
+    </div>`;
+  }
+
+  // Bar categoría
+  let catBar = '';
+  if (canCat && !p.closed) {
+    catBar = `<div class="bar bar-violet">
+      <span class="bar-violet-text">📂</span>
+      <select class="cat-sel-inline" id="cat_sel_${idx}">
+        <option value="">— Categoría —</option>
+        ${DB.CATEGORIES.map(c => `<option value="${c}"${p.category===c?' selected':''}>${c}</option>`).join('')}
+      </select>
+      <button class="btn-assign-cat" onclick="assignCategory(${idx})">Asignar</button>
+    </div>`;
+  } else if (p.category) {
+    catBar = `<div><span class="chip ch-cat">📂 ${DB.esc(p.category)}</span></div>`;
+  }
+
+  // Respuestas
+  const repliesArr = p.replies || [];
+  let repliesHTML = '';
+  if (!repliesArr.length) {
+    repliesHTML = '<p style="font-size:.82rem;color:var(--muted);padding:4px 0 12px;">Aún no hay respuestas. ¡Sé el primero en ayudar!</p>';
+  } else {
+    repliesHTML = repliesArr.map((r, ri) => {
+      const count     = DB.likes_count(idx, ri);
+      const userLiked = session && DB.likes_user_liked(idx, ri, session.username);
+      const cantLike  = !session || session.username === r.username;
+      const isMyReply = session?.username === r.username && r.username.startsWith('SoporteUcrish');
+      return `<div class="reply-card">
+        <div class="reply-meta">
+          ${DB.chip_role(r.username)}
+          <strong>${DB.esc(r.username)}</strong>
+          <span>${DB.time_ago(r.date)}</span>
+          ${isMyReply ? `<button style="background:none;border:1px solid #fcd34d;color:#92400e;padding:3px 8px;border-radius:5px;font-size:.7rem;font-weight:700;cursor:pointer;min-height:28px" onclick="openChangePw('${DB.esc(r.username)}')">🔑 Mi contraseña</button>` : ''}
+          ${isAdmin ? `<button style="background:none;border:1px solid #fca5a5;color:var(--red);padding:3px 8px;border-radius:5px;font-size:.7rem;font-weight:700;cursor:pointer;min-height:28px" onclick="deleteReply(${idx},${ri})">Eliminar</button>` : ''}
+        </div>
+        <div class="reply-text">${DB.esc(r.text)}</div>
+        <button class="like-btn${userLiked?' liked':''}" ${cantLike?'disabled':''} onclick="handleLike(${idx},${ri})">
+          ❤️ ${count > 0 ? count + ' me gusta' : 'Me fue útil'}
+        </button>
+      </div>`;
+    }).join('');
+  }
+
+  // Formulario
+  const formHTML = p.closed
+    ? `<div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:15px;text-align:center;color:var(--muted);font-size:.83rem;">🔒 Tema cerrado — no se aceptan más respuestas.</div>`
+    : `<div class="reply-form">
+        <h4>✍️ Añadir respuesta</h4>
+        <label class="flabel">1. Selecciona tu rol</label>
+        <div class="role-picker">
+          <button type="button" id="rb_emp" class="role-opt" onclick="setReplyRole('Emprendedor')">Soy Emprendedor</button>
+          <button type="button" id="rb_alu" class="role-opt" onclick="setReplyRole('SoporteUcrish')">Soy Alumno UCRISH</button>
+        </div>
+        <label class="flabel">2. Escribe tu respuesta</label>
+        <textarea class="reply-area" id="replyText" placeholder="Escribe tu ayuda técnica aquí…" maxlength="2000" oninput="charCount('replyText','reply_cc',2000)"></textarea>
+        <div class="char-count" id="reply_cc">0 / 2000</div>
+        <button class="btn-send" onclick="submitReply()">Enviar respuesta →</button>
+      </div>`;
+
+  document.getElementById('postsBody').innerHTML = `
+    <div class="detail-body">
+      ${banner}
+      ${catBar}
+      <div class="q-block">
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:9px;">
+          ${DB.chip_role(p.username)}
+          ${p.closed ? '<span class="chip ch-done">✅ Resuelto</span>' : ''}
+          <span style="font-size:.73rem;color:var(--muted);">👤 <strong>${DB.esc(p.username)}</strong> · ${DB.fmt_date(p.date)}</span>
+        </div>
+        <h3>${DB.esc(p.title)}</h3>
+        <div class="q-text" style="margin-top:8px">${DB.esc(p.desc)}</div>
+      </div>
+      <div class="sec-hdr">Respuestas (${repliesArr.length})</div>
+      <div id="repliesArea">${repliesHTML}</div>
+      ${formHTML}
+    </div>`;
+}
+
+/* ════ LIKES ════════════════════════════ */
+function handleLike(pi, ri) {
+  const session = DB.session_get();
+  if (!session) { toast('Para dar ❤️ primero publica o responde un tema.', 'ter'); return; }
+  const r = (DB.posts_get(pi)?.replies || [])[ri];
+  if (!r) return;
+  if (session.username === r.username) { toast('No puedes darte ❤️ a ti mismo.', 'ter'); return; }
+  const liked = DB.likes_toggle(pi, ri, session.username);
+  if (liked && r.username.startsWith('SoporteUcrish')) DB.activity_add('❤️', `${session.username} valoró a ${r.username}`);
+  showPost(pi); renderLeaderboard();
+}
+
+/* ════ CATEGORY ═════════════════════════ */
+function assignCategory(pi) {
+  const sel = document.getElementById('cat_sel_' + pi);
+  if (!sel?.value) return;
+  DB.posts_set_category(pi, sel.value);
+  toast('Categoría asignada ✓', 'tok');
+  showPost(pi);
+}
+
+/* ════ REPLY ════════════════════════════ */
+function setReplyRole(role) {
+  replyRole = role;
+  document.getElementById('rb_emp').className = 'role-opt' + (role === 'Emprendedor'    ? ' sel-emp' : '');
+  document.getElementById('rb_alu').className = 'role-opt' + (role === 'SoporteUcrish'  ? ' sel-alu' : '');
+}
+
+function submitReply() {
+  if (!replyRole) { toast('Selecciona si eres Emprendedor o Alumno UCRISH.', 'ter'); return; }
+  const text = (document.getElementById('replyText')?.value || '').trim();
+  if (!text) { toast('La respuesta no puede estar vacía.', 'ter'); return; }
+  requestUsername(replyRole, function(username) {
+    const ok = DB.replies_add(currentIdx, username, replyRole, text);
+    if (!ok) { toast('No se pudo enviar (tema cerrado).', 'ter'); return; }
+    toast('Respuesta enviada ✓', 'tok');
+    showPost(currentIdx); renderLeaderboard();
+  });
+}
+
+function deleteReply(pi, ri) {
+  if (!confirm('¿Eliminar esta respuesta?')) return;
+  DB.replies_delete(pi, ri);
+  toast('Respuesta eliminada', 'tok');
+  showPost(pi);
+}
+
+/* ════ NUEVO POST ═══════════════════════ */
+function openNewPost() {
+  document.getElementById('np_title').value = '';
+  document.getElementById('np_desc').value  = '';
+  document.getElementById('np_err').style.display = 'none';
+  charCount('np_desc','np_cc',2000);
+  openOv('ov_newPost');
+}
+
+async function submitNewPost() {
+  const title = (document.getElementById('np_title').value || '').trim();
+  const desc  = (document.getElementById('np_desc').value  || '').trim();
+  if (title.length < 5 || desc.length < 10) { document.getElementById('np_err').style.display = 'block'; return; }
+  document.getElementById('np_err').style.display = 'none';
+  closeOv('ov_newPost');
+  const { idx, username, rawKey } = await DB.posts_create(title, desc);
+  updateSessionUI(); updateHeaderStats(); renderActivity();
+  document.getElementById('sk_user').textContent = username;
+  document.getElementById('sk_key').textContent  = rawKey;
+  openOv('ov_showKey');
+}
+
+function copyKeyAndClose() {
+  navigator.clipboard?.writeText(document.getElementById('sk_key').textContent).catch(() => {});
+  closeOv('ov_showKey');
+  toast('Clave copiada al portapapeles ✓', 'tok');
+  renderList();
+}
+
+/* ════ CLOSE TICKET ════════════════════ */
+function requestClosePost(pi) {
+  if (DB.session_is_admin()) { doClose(pi); return; }
+  pendingCloseIdx = pi;
+  const rl = DB.rl_check('empkey_' + pi);
+  document.getElementById('ek_input').value = '';
+  document.getElementById('ek_err').style.display    = 'none';
+  document.getElementById('ek_lockout').style.display = rl.blocked ? 'block' : 'none';
+  document.getElementById('ek_btn').disabled = rl.blocked;
+  document.getElementById('ek_dots').innerHTML = DB.rl_dots_html(rl.count);
+  if (rl.blocked) document.getElementById('ek_lockout').textContent = `Demasiados intentos. Espera ${rl.secs} s.`;
+  openOv('ov_empKey');
+}
+
+async function confirmEmpKey() {
+  const rlKey = 'empkey_' + pendingCloseIdx;
+  const rl    = DB.rl_check(rlKey);
+  if (rl.blocked) { document.getElementById('ek_lockout').style.display = 'block'; return; }
+  const input = (document.getElementById('ek_input').value || '').trim().toUpperCase();
+  const ok    = await DB.posts_verify_key(pendingCloseIdx, input);
+  if (!ok) {
+    const count = DB.rl_fail(rlKey);
+    document.getElementById('ek_dots').innerHTML = DB.rl_dots_html(count);
+    document.getElementById('ek_err').style.display = 'block';
+    if (count >= DB.MAX_ATTEMPTS) {
+      document.getElementById('ek_lockout').textContent = 'Bloqueado 3 min.';
+      document.getElementById('ek_lockout').style.display = 'block';
+      document.getElementById('ek_btn').disabled = true;
+    }
+    return;
+  }
+  DB.rl_clear(rlKey);
+  closeOv('ov_empKey');
+  doClose(pendingCloseIdx);
+}
+
+function doClose(pi) {
+  DB.posts_close(pi, DB.session_get()?.username || '?');
+  toast('✅ Ticket cerrado correctamente.', 'tok');
+  updateHeaderStats(); renderActivity();
+  if (currentIdx === pi) showPost(pi); else renderList();
+}
+
+function doReopen(pi) {
+  if (!DB.session_is_admin()) return;
+  if (!confirm('¿Reabrir este ticket?')) return;
+  DB.posts_reopen(pi);
+  toast('Ticket reabierto ✓', 'tok');
+  showPost(pi); renderActivity();
+}
+
+/* ════ AUTH ALUMNOS ════════════════════ */
+function requestUsername(type, onSuccess) {
+  const session = DB.session_get();
+  // Reutiliza sesión activa del mismo tipo
+  if (session && session.type === type) { onSuccess(session.username); return; }
+  // Emprendedor sin sesión: solo puede responder si ya publicó antes (tiene sesión emprendedor)
+  if (type === 'Emprendedor') {
+    toast('Para responder como emprendedor primero publica una consulta desde este dispositivo.', 'ter');
+    return;
+  }
+  // Alumno UCRISH
+  pendingAccVerifyCb = async function(student) {
+    const username = DB.students_get_username_or_create(student.account);
+    if (DB.students_has_password(username)) {
+      loginExistingStudent(username, onSuccess);
+    } else {
+      showCreatePw(username, 'SoporteUcrish', onSuccess);
+    }
+  };
+  document.getElementById('av_input').value = '';
+  document.getElementById('av_err').style.display = 'none';
+  openOv('ov_accVerify');
+}
+
+function confirmAccVerify() {
+  const acc   = (document.getElementById('av_input').value || '').trim();
+  const found = DB.students_find(acc);
+  if (!found) { document.getElementById('av_err').style.display = 'block'; return; }
+  document.getElementById('av_err').style.display = 'none';
+  closeOv('ov_accVerify');
+  if (pendingAccVerifyCb) pendingAccVerifyCb(found);
+}
+
+function showCreatePw(username, type, onSuccess) {
+  pendingUsername = username; pendingType = type; pendingAction = onSuccess;
+  document.getElementById('cpw_user').textContent = username;
+  document.getElementById('cpw_1').value = '';
+  document.getElementById('cpw_2').value = '';
+  document.getElementById('cpw_err').style.display = 'none';
+  openOv('ov_createPw');
+}
+
+async function confirmCreatePw() {
+  const p1    = document.getElementById('cpw_1').value;
+  const p2    = document.getElementById('cpw_2').value;
+  const errEl = document.getElementById('cpw_err');
+  if (p1.length < 6) { errEl.textContent = 'Mínimo 6 caracteres.'; errEl.style.display = 'block'; return; }
+  if (p1 !== p2)     { errEl.textContent = 'Las contraseñas no coinciden.'; errEl.style.display = 'block'; return; }
+  errEl.style.display = 'none';
+  await DB.students_set_password(pendingUsername, p1);
+  DB.session_set(pendingUsername, pendingType);
+  closeOv('ov_createPw');
+  updateSessionUI();
+  toast('Usuario configurado ✓', 'tok');
+  if (pendingAction) pendingAction(pendingUsername);
+}
+
+function loginExistingStudent(username, onSuccess) {
+  pendingUsername = username; pendingAction = onSuccess;
+  const rl = DB.rl_check('lpw_' + username);
+  document.getElementById('lpw_user').textContent       = username;
+  document.getElementById('lpw_input').value            = '';
+  document.getElementById('lpw_err').style.display      = 'none';
+  document.getElementById('lpw_lockout').style.display  = rl.blocked ? 'block' : 'none';
+  document.getElementById('lpw_btn').disabled           = rl.blocked;
+  document.getElementById('lpw_dots').innerHTML         = DB.rl_dots_html(rl.count);
+  if (rl.blocked) document.getElementById('lpw_lockout').textContent = `Bloqueado. Espera ${rl.secs} s.`;
+  openOv('ov_loginPw');
+}
+
+async function confirmLoginPw() {
+  const rlKey = 'lpw_' + pendingUsername;
+  const rl    = DB.rl_check(rlKey);
+  if (rl.blocked) { document.getElementById('lpw_lockout').style.display = 'block'; return; }
+  const ok = await DB.students_verify_password(pendingUsername, document.getElementById('lpw_input').value);
+  if (!ok) {
+    const count = DB.rl_fail(rlKey);
+    document.getElementById('lpw_dots').innerHTML = DB.rl_dots_html(count);
+    document.getElementById('lpw_err').style.display = 'block';
+    if (count >= DB.MAX_ATTEMPTS) {
+      document.getElementById('lpw_lockout').textContent = 'Bloqueado 3 min.';
+      document.getElementById('lpw_lockout').style.display = 'block';
+      document.getElementById('lpw_btn').disabled = true;
+    }
+    return;
+  }
+  DB.rl_clear(rlKey);
+  DB.session_set(pendingUsername, 'SoporteUcrish');
+  closeOv('ov_loginPw');
+  updateSessionUI();
+  toast('Bienvenido, ' + pendingUsername + ' ✓', 'tok');
+  if (pendingAction) pendingAction(pendingUsername);
+}
+
+function openChangePw(username) {
+  changePwUser = username;
+  document.getElementById('chpw_user').textContent = username;
+  ['chpw_old','chpw_new1','chpw_new2'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('chpw_err').style.display = 'none';
+  document.getElementById('chpw_ok').style.display  = 'none';
+  openOv('ov_changePw');
+}
+
+async function confirmChangePw() {
+  const oldPw = document.getElementById('chpw_old').value;
+  const n1    = document.getElementById('chpw_new1').value;
+  const n2    = document.getElementById('chpw_new2').value;
+  const errEl = document.getElementById('chpw_err');
+  const okEl  = document.getElementById('chpw_ok');
+  errEl.style.display = 'none'; okEl.style.display = 'none';
+  if (!await DB.students_verify_password(changePwUser, oldPw)) { errEl.textContent = 'Contraseña actual incorrecta.'; errEl.style.display = 'block'; return; }
+  if (n1.length < 6) { errEl.textContent = 'Mínimo 6 caracteres.'; errEl.style.display = 'block'; return; }
+  if (n1 !== n2)     { errEl.textContent = 'Las nuevas contraseñas no coinciden.'; errEl.style.display = 'block'; return; }
+  await DB.students_set_password(changePwUser, n1);
+  okEl.textContent = '✅ Contraseña actualizada.'; okEl.style.display = 'block';
+}
+
+/* ════ INIT ═════════════════════════════ */
+DB.init().then(() => {
+  const s = DB.session_get();
+  if (s?.type === 'admin') DB.session_clear(); // admin no debe quedarse en foro
+  updateSessionUI();
+  goHome();
+  // Refresh cada 30s para detectar cambios
+  setInterval(() => {
+    if (currentIdx >= 0) showPost(currentIdx); else renderList();
+    renderLeaderboard(); renderActivity(); updateHeaderStats();
+  }, 30000);
+});
+
+// Sincronización entre pestañas del navegador
+window.addEventListener('storage', e => {
+  if (e.key?.startsWith('th_')) {
+    renderLeaderboard(); renderActivity(); updateHeaderStats();
+    if (currentIdx >= 0) showPost(currentIdx); else renderList();
+  }
+});
+</script>
+</body>
+</html>
